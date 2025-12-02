@@ -1,0 +1,140 @@
+====================================
+Unity桌面宠物 - 第一步配置指南
+窗口透明化、背景剔除、去边框
+====================================
+
+一、Unity编辑器配置
+------------------------------------
+
+1. 【分辨率设置】
+   - File → Build Settings → Player Settings
+   - Resolution and Presentation
+   - Fullscreen Mode: Windowed
+   - Default Screen Width: 600
+   - Default Screen Height: 600
+   - ✅ 不要勾选 Fullscreen
+
+2. 【Player设置】
+   - PlayerSettings → Resolution and Presentation
+   - Display Resolution Dialog: Disabled
+   - Resizable Window: 不勾选（防止用户调整窗口大小）
+   
+3. 【公司和产品名称】
+   - PlayerSettings → Company Name: VirtualCharacter
+   - Product Name: VirtualCharacterAI
+   - ⚠️ 重要：Product Name必须与WinSetting脚本中的strProduct一致！
+
+
+二、场景配置步骤
+------------------------------------
+
+第1步：创建主场景
+   - File → New Scene
+   - 保存为 Assets/Scenes/MainScene.unity
+
+第2步：配置主相机（Camera）
+   - 选中Main Camera
+   - Clear Flags: Solid Color
+   - Background: 黑色 (R:0, G:0, B:0, A:0) ⚠️透明度设为0
+   - 添加组件：TransparentWindow.cs脚本
+
+第3步：创建材质球
+   a. 创建材质
+      - 在Project窗口右键 → Create → Material
+      - 命名为 "TransparentMaterial"
+   
+   b. 配置材质
+      - Shader选择：Custom/ChromakeyTransparent
+      - Transparent Colour Key: 黑色 (R:0, G:0, B:0, A:0)
+      - Transparency Tolerance: 0.01
+   
+   c. 挂载材质
+      - 选中Main Camera
+      - 将TransparentMaterial拖到TransparentWindow脚本的m_Material槽位
+
+第4步：添加窗口设置
+   - 选中GameManager对象（或创建新的空GameObject）
+   - 添加组件：WinSetting.cs脚本
+   - 配置参数：
+     * strProduct: VirtualCharacterAI（与Product Name一致）
+     * WinStyle: WinTopAlpha（置顶并透明）
+     * ResWidth: 600
+     * ResHeight: 600
+
+第5步：添加虚拟人物模型
+   - 在场景中添加你的2D或3D虚拟人物
+   - 确保人物在相机视野范围内
+   - 背景保持纯黑色
+
+
+三、测试运行
+------------------------------------
+
+【在Unity编辑器中测试】
+   - 点击播放按钮
+   - 此时窗口不会透明（仅在打包后生效）
+   - 检查Console是否有错误
+
+【打包测试】
+   1. File → Build Settings
+   2. 确认场景已添加到Scenes In Build
+   3. 点击 Build
+   4. 运行生成的.exe文件
+   5. ✅ 应该看到：
+      - 无边框窗口
+      - 背景透明（只显示虚拟人物）
+      - 窗口置顶
+
+
+四、功能说明
+------------------------------------
+
+1. 窗口样式（WinStyle）
+   - WinTop: 仅置顶，不透明
+   - WinTopAlpha: 置顶+透明（推荐）
+   - WinTopAlphaPenetrate: 置顶+透明+鼠标穿透
+
+2. 拖拽功能
+   - 在UI按钮的OnClick事件中调用：
+     WinSetting.Drag()
+   - 或在脚本中调用：
+     FindObjectOfType<WinSetting>().Drag();
+
+
+五、常见问题
+------------------------------------
+
+Q1: 打包后窗口不透明？
+A: 检查：
+   - Product Name是否与strProduct一致
+   - 材质球Shader是否选对
+   - 相机背景是否为黑色+透明度0
+
+Q2: 窗口有边框？
+A: 确保：
+   - WinSetting脚本已挂载
+   - 不是在编辑器中运行（编辑器不支持）
+
+Q3: 找不到Shader？
+A: 检查：
+   - Shader文件是否在Assets/Resources/Shaders/
+   - 重新导入Shader文件
+
+Q4: 窗口位置不对？
+A: 修改WinSetting.cs中的：
+   currentX = Screen.width / 2 + 300;
+   currentY = Screen.height / 2;
+
+
+六、下一步
+------------------------------------
+
+完成第一步后，可以继续：
+- 添加虚拟人物动画
+- 实现AI对话功能
+- 添加交互功能
+- 美化UI界面
+
+====================================
+配置完成！祝开发顺利！
+====================================

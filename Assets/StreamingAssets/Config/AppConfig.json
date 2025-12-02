@@ -1,0 +1,12 @@
+{
+  "Version": "1.0.0",
+  "AIRequestTimeout": 10.0,
+  "AIMaxRetryCount": 3,
+  "AIRetryDelay": 1.0,
+  "TargetFrameRate": 60,
+  "MaxMemoryUsageMB": 500,
+  "InitialOpacity": 0.8,
+  "EnableDarkMode": false,
+  "EnableLogging": true,
+  "LogLevel": 1
+}
